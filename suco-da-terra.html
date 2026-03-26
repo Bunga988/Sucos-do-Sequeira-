@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suco da Terra – 100% Natural</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1a4a1a;
+    --green-mid: #2d7a2d;
+    --orange: #e8640a;
+    --orange-light: #f5a623;
+    --cream: #fdf8ee;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Nunito', sans-serif; background: var(--cream); color: #1a1a1a; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(10,31,10,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: white; }
+  .nav-logo span { color: var(--orange-light); }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--orange); color: white;
+    font-size: 0.85rem; font-weight: 800; text-decoration: none;
+    padding: 10px 22px; border-radius: 50px; transition: background 0.3s;
+  }
+  .nav-cta:hover { background: #c9530a; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(150deg, #0a1f0a 0%, #1a5c1a 50%, #2a7a2a 100%);
+    display: flex; align-items: center;
+    padding: 120px 60px 80px; gap: 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-left { position: relative; z-index: 2; flex: 1; max-width: 560px; animation: fadeL 0.8s ease both; }
+  @keyframes fadeL { from { opacity:0; transform:translateX(-30px); } to { opacity:1; transform:translateX(0); } }
+  .hero-badge {
+    display: inline-block; background: var(--orange); color: white;
+    font-size: 0.72rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+    padding: 8px 18px; border-radius: 50px; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    font-weight: 900; color: white; line-height: 1.05; margin-bottom: 20px;
+  }
+  .hero h1 em { color: var(--orange-light); font-style: normal; display: block; }
+  .hero-sub { color: rgba(255,255,255,0.8); font-size: 1.05rem; line-height: 1.75; margin-bottom: 36px; max-width: 460px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--orange); color: white;
+    font-size: 1rem; font-weight: 800; text-decoration: none;
+    padding: 16px 36px; border-radius: 60px;
+    box-shadow: 0 8px 28px rgba(232,100,10,0.5); transition: all 0.3s;
+  }
+  .btn-primary:hover { background: #c9530a; transform: translateY(-3px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center;
+    background: rgba(255,255,255,0.1); border: 1.5px solid rgba(255,255,255,0.3);
+    color: white; font-size: 1rem; font-weight: 700; text-decoration: none;
+    padding: 16px 30px; border-radius: 60px; transition: all 0.3s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.18); }
+
+  .hero-right {
+    position: relative; z-index: 2; flex: 1;
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeR 0.9s ease 0.2s both;
+  }
+  @keyframes fadeR { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
+  .hero-img-wrap { position: relative; display: inline-block; }
+  .hero-bottles {
+    width: min(440px, 88vw);
+    border-radius: 28px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.45);
+    display: block;
+    animation: bob 4s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-10px); } }
+  .hero-pill {
+    position: absolute;
+    background: white; border-radius: 50px;
+    padding: 10px 18px;
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 800; font-size: 0.82rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    white-space: nowrap;
+  }
+  .hero-pill.tl { top: -16px; left: -16px; color: var(--green-dark); animation: bob2 3s ease-in-out infinite; }
+  .hero-pill.br { bottom: -16px; right: -16px; color: var(--orange); animation: bob2 3s ease-in-out infinite 1.5s; }
+  @keyframes bob2 { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+
+  /* STRIP */
+  .strip { background: var(--orange); padding: 16px 0; overflow: hidden; white-space: nowrap; }
+  .strip-inner { display: inline-flex; gap: 60px; animation: marquee 18s linear infinite; }
+  .strip span { font-size: 0.8rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: white; }
+  .strip span::before { content: '🌿  '; }
+  @keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+  /* SECTION HELPERS */
+  .section-label { text-align: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--green-mid); margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; text-align: center; color: var(--green-dark); margin-bottom: 56px; line-height: 1.2; }
+
+  /* FEATURES */
+  .features { padding: 100px 40px; background: var(--cream); }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; max-width: 1100px; margin: 0 auto; }
+  .feature-card { background: white; border-radius: 24px; padding: 36px 24px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s; }
+  .feature-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+  .feature-icon { font-size: 2.8rem; margin-bottom: 14px; display: block; }
+  .feature-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--green-dark); margin-bottom: 8px; }
+  .feature-card p { color: #777; font-size: 0.9rem; line-height: 1.6; }
+
+  /* PRODUCTS */
+  .products { padding: 100px 40px; background: linear-gradient(180deg,#eef7e8 0%,var(--cream) 100%); }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; max-width: 1100px; margin: 0 auto; }
+  .product-card { border-radius: 28px; overflow: hidden; box-shadow: 0 8px 36px rgba(0,0,0,0.1); transition: transform 0.3s; background: white; }
+  .product-card:hover { transform: translateY(-10px); }
+  .product-header { position: relative; height: 240px; overflow: hidden; }
+  .product-header img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .product-card:hover .product-header img { transform: scale(1.06); }
+  .product-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; }
+  .product-card.goiaba   .product-overlay { background: linear-gradient(transparent 30%, rgba(200,70,10,0.8)); }
+  .product-card.abacaxi  .product-overlay { background: linear-gradient(transparent 30%, rgba(150,120,0,0.8)); }
+  .product-card.maracuja .product-overlay { background: linear-gradient(transparent 30%, rgba(170,90,0,0.8)); }
+  .product-tag { display: inline-block; background: rgba(255,255,255,0.25); color: white; font-size: 0.7rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px; border-radius: 50px; backdrop-filter: blur(4px); margin-bottom: 6px; width: fit-content; }
+  .product-overlay h3 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: white; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .product-body { padding: 24px; }
+  .product-desc { color: #777; font-size: 0.9rem; line-height: 1.65; margin-bottom: 20px; }
+  .product-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0f0f0; padding-top: 18px; }
+  .product-vol { background: #eef7e8; color: var(--green-dark); font-weight: 800; font-size: 0.82rem; padding: 6px 14px; border-radius: 50px; }
+  .product-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--green-mid); color: white; font-size: 0.82rem; font-weight: 800; text-decoration: none; padding: 10px 20px; border-radius: 50px; transition: background 0.3s; }
+  .product-btn:hover { background: var(--green-dark); }
+
+  /* ABOUT */
+  .about {
+    padding: 100px 60px;
+    background: var(--green-dark);
+    display: flex; align-items: center; gap: 80px; overflow: hidden;
+  }
+  .about-img-wrap { flex: 0 0 auto; position: relative; animation: fadeL 0.8s ease both; }
+  .about-img { width: min(360px, 88vw); border-radius: 28px; display: block; box-shadow: 0 24px 64px rgba(0,0,0,0.45); object-fit: cover; object-position: top center; aspect-ratio: 3/4; }
+  .about-badge-float {
+    position: absolute; bottom: -20px; left: -20px;
+    background: var(--orange); color: white;
+    font-size: 0.78rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    padding: 14px 20px; border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(232,100,10,0.5);
+    max-width: 160px; text-align: center; line-height: 1.4;
+  }
+  .about-text { flex: 1; color: white; animation: fadeR 0.9s ease 0.2s both; }
+  .about-text .section-label { text-align: left; color: var(--orange-light); }
+  .about-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; margin-bottom: 20px; color: white; line-height: 1.15; text-align: left; }
+  .about-text p { color: rgba(255,255,255,0.8); font-size: 1rem; line-height: 1.8; margin-bottom: 16px; max-width: 520px; }
+  .about-stats { display: flex; gap: 40px; margin-top: 36px; flex-wrap: wrap; }
+  .stat h4 { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; color: var(--orange-light); }
+  .stat p { font-size: 0.85rem; color: rgba(255,255,255,0.6); font-weight: 600; }
+
+  /* TESTIMONY */
+  .testimony { padding: 100px 40px; background: #f5f0e8; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .testimonial { background: white; border-radius: 24px; padding: 32px 26px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform 0.3s; }
+  .testimonial:hover { transform: translateY(-6px); }
+  .stars { color: var(--orange); font-size: 1rem; margin-bottom: 14px; }
+  .testimonial p { color: #555; font-size: 0.93rem; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .t-author { display: flex; align-items: center; gap: 12px; }
+  .t-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--green-mid), var(--green-dark)); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+  .t-name { font-weight: 800; color: var(--green-dark); font-size: 0.88rem; }
+  .t-loc { font-size: 0.75rem; color: #999; }
+
+  /* CTA */
+  .cta-section { padding: 100px 40px; background: linear-gradient(135deg, var(--orange) 0%, #bf4a00 100%); text-align: center; position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; width: 600px; height: 600px; background: rgba(255,255,255,0.05); border-radius: 50%; top: -220px; right: -100px; }
+  .cta-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem,5vw,3.8rem); font-weight: 900; color: white; margin-bottom: 14px; position: relative; }
+  .cta-section > p { color: rgba(255,255,255,0.88); font-size: 1.05rem; margin-bottom: 40px; max-width: 460px; margin-left: auto; margin-right: auto; position: relative; }
+  .cta-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; position: relative; }
+  .btn-whatsapp { display: inline-flex; align-items: center; gap: 12px; background: white; color: var(--green-dark); font-size: 1.05rem; font-weight: 800; text-decoration: none; padding: 18px 40px; border-radius: 60px; box-shadow: 0 8px 28px rgba(0,0,0,0.2); transition: all 0.3s; }
+  .btn-whatsapp:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+  .btn-whatsapp svg { width: 24px; height: 24px; color: #25D366; }
+  .btn-call { display: inline-flex; align-items: center; gap: 10px; background: transparent; border: 2px solid rgba(255,255,255,0.5); color: white; font-size: 1rem; font-weight: 700; text-decoration: none; padding: 18px 36px; border-radius: 60px; transition: all 0.3s; }
+  .btn-call:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+  /* FOOTER */
+  footer { background: #0a1f0a; padding: 32px 40px; text-align: center; }
+  footer p { color: rgba(255,255,255,0.4); font-size: 0.82rem; }
+  footer strong { color: var(--orange-light); }
+
+  /* FLOAT WA */
+  .float-wa { position: fixed; bottom: 28px; right: 28px; width: 62px; height: 62px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(37,211,102,0.45); z-index: 999; text-decoration: none; transition: transform 0.3s; animation: wpulse 2.5s ease-in-out infinite; }
+  .float-wa:hover { transform: scale(1.12); }
+  .float-wa svg { width: 30px; height: 30px; }
+  @keyframes wpulse { 0%,100% { box-shadow: 0 8px 24px rgba(37,211,102,0.45); } 50% { box-shadow: 0 8px 40px rgba(37,211,102,0.75); } }
+
+  /* RESPONSIVE */
+  @media (max-width: 860px) {
+    .hero { flex-direction: column; text-align: center; padding: 120px 24px 60px; gap: 40px; }
+    .hero-sub, .hero-btns { margin-left: auto; margin-right: auto; }
+    .hero-btns { justify-content: center; }
+    .about { flex-direction: column; align-items: center; text-align: center; padding: 80px 24px; gap: 50px; }
+    .about-text .section-label, .about-text h2 { text-align: center; }
+    .about-text p { margin-left: auto; margin-right: auto; }
+    .about-stats { justify-content: center; }
+    nav { padding: 14px 20px; }
+    .features, .products, .testimony, .cta-section { padding: 70px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<a class="float-wa" href="https://wa.me/5511958199599" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<nav>
+  <div class="nav-logo">Suco <span>da Terra</span></div>
+  <a class="nav-cta" href="https://wa.me/5511958199599" target="_blank">Peça Já 🛒</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-badge">🌿 Direto da Natureza para Você</span>
+    <h1>O Suco<em>que você merecia!</em></h1>
+    <p class="hero-sub">Feito com frutas frescas selecionadas, sem conservantes e sem açúcar adicionado. Puro, natural e cheio de vida.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="https://wa.me/5511958199599" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Peça pelo WhatsApp
+      </a>
+      <a class="btn-secondary" href="#produtos">Ver Sabores ↓</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img class="hero-bottles" src="652358484_26241075925559211_7990054442735999022_n.jpg" alt="Sucos da Terra 300ml">
+      <div class="hero-pill tl">✅ 100% Natural</div>
+      <div class="hero-pill br">📦 300ml</div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span>100% Natural</span><span>Sem Conservantes</span><span>Entrega Rápida</span>
+    <span>Goiaba</span><span>Abacaxi</span><span>Maracujá</span><span>300ml</span>
+    <span>100% Natural</span><span>Sem Conservantes</span><span>Entrega Rápida</span>
+    <span>Goiaba</span><span>Abacaxi</span><span>Maracujá</span><span>300ml</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+  <p class="section-label">Por que nos escolher</p>
+  <h2 class="section-title">Natureza em cada gole</h2>
+  <div class="features-grid">
+    <div class="feature-card"><span class="feature-icon">🌱</span><h3>100% Natural</h3><p>Sem corantes, conservantes ou açúcar artificial. Só o que a natureza criou.</p></div>
+    <div class="feature-card"><span class="feature-icon">🍓</span><h3>Frutas Selecionadas</h3><p>Cada sabor com frutas no ponto certo de maturação, escolhidas com cuidado.</p></div>
+    <div class="feature-card"><span class="feature-icon">⚡</span><h3>Energia & Vitaminas</h3><p>Rico em vitaminas e minerais que fortalecem o organismo e dão disposição.</p></div>
+    <div class="feature-card"><span class="feature-icon">🚀</span><h3>Entrega Rápida</h3><p>Pediu, chegou. Entregamos fresquinho até a sua porta com cuidado.</p></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="produtos">
+  <p class="section-label">Nossos Sabores</p>
+  <h2 class="section-title">Escolha o seu favorito</h2>
+  <div class="products-grid">
+
+    <div class="product-card goiaba">
+      <div class="product-header">
+        <img src="652358484_26241075925559211_7990054442735999022_n.jpg" alt="Suco de Goiaba" style="object-position:15% center;">
+        <div class="product-overlay"><span class="product-tag">300ml</span><h3>Goiaba</h3></div>
+      </div>
+      <div class="product-body">
+        <p class="product-desc">Sabor tropical intenso, rico em vitamina C com a doçura única da goiaba fresca e natural.</p>
+        <div class="product-footer">
+          <span class="product-vol">🍊 300ml</span>
+          <a class="product-btn" href="https://wa.me/5511958199599?text=Olá! Quero o Suco de Goiaba 300ml" target="_blank">Pedir →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card abacaxi">
+      <div class="product-header">
+        <img src="652358484_26241075925559211_7990054442735999022_n.jpg" alt="Suco de Abacaxi" style="object-position:50% center;">
+        <div class="product-overlay"><span class="product-tag">300ml</span><h3>Abacaxi</h3></div>
+      </div>
+      <div class="product-body">
+        <p class="product-desc">Refrescante e levemente ácido — ideal para repor energia nos dias quentes.</p>
+        <div class="product-footer">
+          <span class="product-vol">🍍 300ml</span>
+          <a class="product-btn" href="https://wa.me/5511958199599?text=Olá! Quero o Suco de Abacaxi 300ml" target="_blank">Pedir →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card maracuja">
+      <div class="product-header">
+        <img src="652358484_26241075925559211_7990054442735999022_n.jpg" alt="Suco de Maracujá" style="object-position:85% center;">
+        <div class="product-overlay"><span class="product-tag">300ml</span><h3>Maracujá</h3></div>
+      </div>
+      <div class="product-body">
+        <p class="product-desc">Aroma marcante e sabor exótico — perfeito para relaxar e hidratar ao mesmo tempo.</p>
+        <div class="product-footer">
+          <span class="product-vol">🍋 300ml</span>
+          <a class="product-btn" href="https://wa.me/5511958199599?text=Olá! Quero o Suco de Maracujá 300ml" target="_blank">Pedir →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-img-wrap">
+    <img class="about-img" src="Gemini_Generated_Image_jiwn16jiwn16jiwn__1_.png" alt="Fundador do Suco da Terra">
+    <div class="about-badge-float">🌿 Fundador<br>& Responsável</div>
+  </div>
+  <div class="about-text">
+    <p class="section-label">Quem somos</p>
+    <h2>Uma história feita com paixão e natureza</h2>
+    <p>O Suco da Terra nasceu de uma missão simples: levar saúde de verdade para cada família. Acreditamos que beber bem é o primeiro passo para viver bem.</p>
+    <p>Cada garrafa é preparada com dedicação, frutas frescas selecionadas e o compromisso de nunca abrir mão da qualidade natural que nos tornamos referência.</p>
+    <p>Do campo até a sua mesa, garantimos frescor, sabor autêntico e todo o valor nutricional que a fruta tem a oferecer.</p>
+    <div class="about-stats">
+      <div class="stat"><h4>3+</h4><p>Sabores exclusivos</p></div>
+      <div class="stat"><h4>100%</h4><p>Ingredientes naturais</p></div>
+      <div class="stat"><h4>0</h4><p>Conservantes usados</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONY -->
+<section class="testimony">
+  <p class="section-label">Depoimentos</p>
+  <h2 class="section-title">O que dizem nossos clientes</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Finalmente um suco de verdade! Comprei o de goiaba e fiquei impressionada. Parece que acabou de ser feito!"</p>
+      <div class="t-author"><div class="t-avatar">👩🏽</div><div><div class="t-name">Ana Paula R.</div><div class="t-loc">São Paulo, SP</div></div></div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Peço toda semana. O de abacaxi é incrível! Meus filhos amam e eu sei que estou dando algo saudável para eles."</p>
+      <div class="t-author"><div class="t-avatar">👨🏾</div><div><div class="t-name">Carlos M.</div><div class="t-loc">Guarulhos, SP</div></div></div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"O maracujá é uma delícia e a entrega foi super rápida. Recomendo demais para quem quer qualidade!"</p>
+      <div class="t-author"><div class="t-avatar">👩🏻</div><div><div class="t-name">Fernanda S.</div><div class="t-loc">Osasco, SP</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <h2>Pronto para experimentar?</h2>
+  <p>Entre em contacto agora pelo WhatsApp e faça o seu pedido. Rápido, fácil e fresquinho!</p>
+  <div class="cta-btns">
+    <a class="btn-whatsapp" href="https://wa.me/5511958199599" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      (011) 95819-9599
+    </a>
+    <a class="btn-call" href="tel:+5511958199599">📞 Ligar Agora</a>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Suco da Terra</strong> — 100% Natural · Feito com amor e natureza 🌿</p>
+  <p style="margin-top:8px;">© 2025 Suco da Terra. Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>
